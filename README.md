@@ -1,128 +1,85 @@
-Bio Data Fetcher – Full Automation Suite
+# Bio-Data Fetcher — AI Powered
 
-A professional, production-grade automation suite for fetching biological sequence data from multiple authoritative sources:
+Bio-Data Fetcher is a Python desktop application to fetch DNA and protein sequences from NCBI, Ensembl, and UniProt, generate AI summaries, and export reports.
 
-NCBI
+![App Screenshot](bio.png)  
 
-Ensembl
+## Features
 
-UniProt
+- Fetch sequences by single ID or batch file (CSV/TXT)
+- Supports NCBI, Ensembl, and UniProt
+- AI-powered summary generation using GROQ LLaMA
+- Save sequences in FASTA format
+- Export AI summaries & sequences as PDF
+- Copy fetched data and summaries
+- Dark mode toggle
 
-This toolkit automates the complete workflow:
+## Installation
 
-✔ Fetches biological sequences
-✔ Cleans & parses data
-✔ Saves FASTA + summary CSV
-✔ Runs as a standalone CLI tool
-✔ Supports parallel workers
-✔ Built with clean, modular architecture
+1. Clone the repository:
 
-Perfect for researchers, bioinformatics engineers, automation pipelines, and academic workflows.
+```bash
+git clone https://github.com/khizra17/Bio-Data-Fetcher-AI-Powered.git
+cd bio-data-fetcher
+```
 
-🚀 Features
-🔬 Multi-Source Data Fetchers
+2. Create & activate a virtual environment:
 
-Each fetcher is fully modular, independently testable, and follows a unified interface:
+```bash
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# macOS/Linux
+source venv/bin/activate
+```
 
-NCBI Fetcher
-Retrieves GenBank/RefSeq sequences using accession IDs.
+3. Install dependencies:
 
-Ensembl Fetcher
-Fetches gene, transcript, or protein FASTA files.
+```bash
+pip install -r requirements.txt
+```
 
-UniProt Fetcher
-Retrieves curated SwissProt/UniProtKB protein sequences.
+4. Add your GROQ API key in `.env`:
 
-⚙️ Automated Pipeline
+```
+GROQ_API_KEY=your_api_key_here
+```
 
-The unified pipeline:
+5. Run the application:
 
-Processes any number of IDs
+```bash
+python src/gui.py
+```
 
-Automatically tries all fetchers for each ID
+## Usage
 
-Saves FASTA outputs into /outputs
+1. Enter a sequence ID and click **Fetch**.
+2. Generate AI summary with **Generate Summary**.
+3. Save data using **Save FASTA**, **Save Summary**, or **Export PDF**.
+4. Load multiple IDs using **Batch Fetch**.
+5. Toggle Dark Mode for UI.
 
-Generates a clean summary.csv report
+## Folder Structure
 
-Runs with multi-threading (--workers)
-
-💻 Command Line Interface (CLI)
-
-Run via the CLI module:
-
-python -m src.cli --csv examples/sample_ids.csv --workers 4
-
-
-Or use the full automation pipeline:
-
-python -m src.pipeline --input examples/sample_ids.csv --outdir outputs
-
-📁 Project Structure
+```
 bio-data-fetcher/
-│
 ├── src/
-│   ├── fetchers/
-│   │   ├── ncbi_fetcher.py
-│   │   ├── ensembl_fetcher.py
-│   │   └── uniprot_fetcher.py
-│   ├── cli.py
-│   ├── pipeline.py
-│   └── utils.py
-│
-├── examples/
-│   └── sample_ids.csv
-│
-├── outputs/        ← created automatically after running the pipeline
-│
+│   ├── gui.py
+│   └── fetchers/
+├── outputs/
+├── .env
 ├── requirements.txt
 └── README.md
+```
 
-🔧 Installation
-1️⃣ Create a virtual environment
-python -m venv venv
+## Contributing
 
-2️⃣ Activate it
+Contributions are welcome! Open issues or submit pull requests.
 
-Windows
+## License
 
-venv\Scripts\activate
+MIT License
 
-3️⃣ Install dependencies
-pip install -r requirements.txt
-
-▶ How to Run
-Using the CLI
-python -m src.cli --csv examples/sample_ids.csv --workers 2
-
-Using the unified pipeline
-python -m src.pipeline --input examples/sample_ids.csv --outdir outputs
-
-📊 Example Output (summary.csv)
-id	status	source	path	description	length	error
-ENSG00000139618	downloaded	Ensembl	outputs/...fasta	BRCA2 gene	85183	
-sp|P01308|INS	downloaded	UniProt	outputs/...fasta	Insulin protein	110	
-NM_001126112	error	—	—	—	—	All fetchers failed
-🔐 Optional Environment Variable
-
-Create a .env file:
-
-NCBI_EMAIL=your_email@example.com
-
-🏗 Planned Enhancements
-
-GENCODE fetcher
-
-JSON metadata export
-
-GUI dashboard / control panel
-
-Faster batch parallelization
-
-🤝 Contributions
-
-Contributions, issues, and pull requests are welcome.
-Feel free to fork and enhance the automation suite.
 
 🧪 Author
 
